@@ -1,0 +1,662 @@
+/* ============================================================
+   A LITTLE SURPRISE FOR YOU ✨
+   Pastel Pink, Lavender & White Glassmorphic 3D Experience
+   ============================================================ */
+
+:root {
+  --bg-pink: #ffd6e8;
+  --bg-lavender: #e4d4ff;
+  --bg-white: #fff9fc;
+  --accent-rose: #ff6b9d;
+  --accent-lavender: #9d7bff;
+  --accent-gold: #f6c177;
+  --text-main: #3b234a;
+  --text-soft: #6b4e7a;
+  --glass-bg: rgba(255, 255, 255, 0.48);
+  --glass-border: rgba(255, 255, 255, 0.72);
+  --glass-shadow: 0 20px 50px rgba(157, 123, 255, 0.18), 0 8px 24px rgba(255, 107, 157, 0.14);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: var(--text-main);
+  background: linear-gradient(135deg, #ffe3f1 0%, #f3e6ff 48%, #fff8fc 100%);
+  user-select: none;
+}
+
+/* Animated Soft Aurora Background */
+.aurora-bg {
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(255, 158, 187, 0.45), transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(183, 148, 244, 0.42), transparent 48%),
+    radial-gradient(circle at 50% 80%, rgba(255, 214, 232, 0.55), transparent 50%);
+  filter: blur(40px);
+  animation: auroraDrift 16s ease-in-out infinite alternate;
+}
+
+@keyframes auroraDrift {
+  0% {
+    transform: translate3d(-2%, -2%, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(2%, 1.5%, 0) scale(1.05);
+  }
+  100% {
+    transform: translate3d(-1%, 3%, 0) scale(1.02);
+  }
+}
+
+/* Light Rays for Final Screen */
+.light-rays {
+  position: fixed;
+  inset: -30%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+  background: conic-gradient(
+    from 180deg at 50% 35%,
+    transparent 0deg,
+    rgba(255, 255, 255, 0.35) 18deg,
+    transparent 38deg,
+    rgba(255, 214, 232, 0.3) 65deg,
+    transparent 92deg,
+    rgba(228, 212, 255, 0.32) 130deg,
+    transparent 165deg,
+    rgba(255, 255, 255, 0.28) 210deg,
+    transparent 260deg,
+    rgba(255, 182, 213, 0.28) 310deg,
+    transparent 360deg
+  );
+  filter: blur(14px);
+  animation: raysSpin 28s linear infinite;
+}
+
+.light-rays.active {
+  opacity: 0.85;
+}
+
+@keyframes raysSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Canvases */
+#three-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+#vfx-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 15;
+  pointer-events: none;
+}
+
+/* Top Audio Control Bar */
+.audio-bar {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 8px 24px rgba(107, 78, 122, 0.12);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: none;
+  background: rgba(255, 255, 255, 0.65);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(255, 107, 157, 0.22);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+.icon-btn.muted {
+  opacity: 0.58;
+  background: rgba(235, 225, 245, 0.55);
+}
+
+.volume-wrap {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding-left: 2px;
+}
+
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 64px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent-rose), var(--accent-lavender));
+  outline: none;
+  cursor: pointer;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--accent-rose);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid var(--accent-rose);
+  cursor: pointer;
+}
+
+/* Main Stage & Screens */
+.stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+/* Screen 2 allows clicking through to Three.js canvas */
+#screen-envelope {
+  pointer-events: none;
+  justify-content: flex-end;
+  padding-bottom: clamp(44px, 10vh, 96px);
+}
+
+#screen-envelope.active .envelope-ui {
+  pointer-events: auto;
+}
+
+/* Glass Card */
+.glass-card {
+  width: 100%;
+  max-width: 460px;
+  padding: clamp(28px, 5vw, 42px) clamp(22px, 5vw, 36px);
+  border-radius: 28px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1.5px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.45) 0%, transparent 45%, rgba(255, 255, 255, 0.2) 100%);
+  pointer-events: none;
+}
+
+/* Typography */
+.welcome-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.2rem, 7vw, 3.2rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff4f8b 0%, #8a5cf6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 12px;
+  letter-spacing: -0.02em;
+}
+
+.welcome-subtitle {
+  font-size: clamp(1.05rem, 3.5vw, 1.24rem);
+  font-weight: 600;
+  color: var(--text-soft);
+  line-height: 1.5;
+  margin-bottom: 28px;
+}
+
+/* Primary Magic Button */
+.magic-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 15px 34px;
+  border: none;
+  border-radius: 999px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff6b9d 0%, #b57bff 100%);
+  box-shadow:
+    0 10px 26px rgba(255, 107, 157, 0.38),
+    0 0 22px rgba(181, 123, 255, 0.35),
+    inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+  overflow: hidden;
+}
+
+.magic-btn::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -75%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: rotate(25deg);
+  animation: btnShimmer 3.6s infinite;
+}
+
+@keyframes btnShimmer {
+  0% {
+    left: -75%;
+  }
+  35%,
+  100% {
+    left: 135%;
+  }
+}
+
+.magic-btn:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 14px 32px rgba(255, 107, 157, 0.48),
+    0 0 30px rgba(181, 123, 255, 0.5);
+}
+
+.magic-btn:active {
+  transform: scale(0.96);
+}
+
+/* Envelope Prompt Pill */
+.envelope-ui {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.envelope-pill {
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  box-shadow: 0 12px 30px rgba(157, 123, 255, 0.22);
+  font-size: clamp(0.98rem, 3.2vw, 1.12rem);
+  font-weight: 700;
+  color: var(--text-main);
+  cursor: pointer;
+  animation: floatPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes floatPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Screen 3: Personal Letter */
+.letter-paper {
+  width: 100%;
+  max-width: 520px;
+  max-height: 78vh;
+  overflow-y: auto;
+  padding: clamp(24px, 5vw, 38px) clamp(22px, 5vw, 34px);
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255, 253, 254, 0.94) 0%, rgba(255, 244, 250, 0.92) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1.5px solid rgba(255, 214, 232, 0.95);
+  box-shadow:
+    0 24px 60px rgba(138, 92, 246, 0.18),
+    0 8px 25px rgba(255, 107, 157, 0.14),
+    inset 0 0 32px rgba(255, 214, 232, 0.28);
+  text-align: left;
+  position: relative;
+  transform-origin: top center;
+}
+
+.letter-header-decor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed rgba(255, 107, 157, 0.35);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent-rose);
+  letter-spacing: 0.04em;
+}
+
+.letter-body {
+  font-family: 'Caveat', cursive;
+  font-size: clamp(1.38rem, 4.3vw, 1.68rem);
+  line-height: 1.55;
+  color: #41234e;
+  white-space: pre-wrap;
+  min-height: 210px;
+}
+
+.typing-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: var(--accent-rose);
+  vertical-align: text-bottom;
+  margin-left: 2px;
+  animation: blinkCursor 0.85s steps(2) infinite;
+}
+
+@keyframes blinkCursor {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.letter-actions {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ghost-btn {
+  border: 1px solid rgba(157, 123, 255, 0.35);
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--text-soft);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ghost-btn:hover {
+  background: #ffffff;
+  color: var(--text-main);
+}
+
+.hidden {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translateY(8px);
+}
+
+/* Screen 4: Final Magical Surprise */
+.final-card {
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.56);
+}
+
+.final-kicker {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.05rem, 3.3vw, 1.25rem);
+  font-weight: 600;
+  color: var(--accent-rose);
+  margin-bottom: 12px;
+}
+
+.final-quote {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.35rem, 4.4vw, 1.78rem);
+  font-weight: 700;
+  line-height: 1.42;
+  background: linear-gradient(135deg, #4b245e 0%, #8b47b5 50%, #e04d87 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 18px;
+}
+
+.final-closing {
+  font-size: clamp(0.98rem, 3.2vw, 1.1rem);
+  font-weight: 600;
+  color: var(--text-soft);
+  margin-bottom: 26px;
+  line-height: 1.5;
+}
+
+/* Floating CSS Sparkles & Hearts Layer */
+.floating-decor {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.float-star {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 0 12px rgba(255, 160, 200, 0.85);
+  animation: twinkleFloat 5s ease-in-out infinite;
+}
+
+@keyframes twinkleFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(0.85) rotate(0deg);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-16px) scale(1.15) rotate(18deg);
+    opacity: 1;
+  }
+}
+
+/* Mobile Responsive Tweaks */
+@media (max-width: 480px) {
+  .audio-bar {
+    padding: 6px 10px;
+    gap: 6px;
+  }
+  .volume-slider {
+    width: 48px;
+  }
+  .icon-btn {
+    padding: 5px 9px;
+    font-size: 0.72rem;
+  }
+  .magic-btn {
+    padding: 13px 28px;
+    font-size: 0.98rem;
+  }
+}
+
+/* Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .aurora-bg,
+  .light-rays,
+  .magic-btn::after,
+  .envelope-pill,
+  .float-star {
+    animation: none !important;
+  }
+}
+
+.emoji-fix {
+  color: initial;
+  -webkit-text-fill-color: initial;
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+
+/* Final Screen Actions & Secret "Close Surprise" Modal */
+.final-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.secret-btn {
+  padding: 14px 26px;
+  border: 1.5px solid rgba(255, 107, 157, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--text-main);
+  cursor: pointer;
+  box-shadow: 0 8px 20px rgba(157, 123, 255, 0.16);
+  transition: transform 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.secret-btn:hover {
+  transform: translateY(-2px) scale(1.02);
+  background: #ffffff;
+  box-shadow: 0 12px 26px rgba(255, 107, 157, 0.25);
+}
+
+.secret-btn:active {
+  transform: scale(0.96);
+}
+
+.secret-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(59, 35, 74, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.35s ease, visibility 0.35s ease;
+}
+
+.secret-modal-overlay.open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.secret-modal-card {
+  max-width: 440px;
+  background: rgba(255, 250, 253, 0.92);
+  border: 1.5px solid rgba(255, 214, 232, 0.95);
+}
+
+.secret-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 700;
+  color: var(--accent-rose);
+  margin-bottom: 14px;
+}
+
+.secret-message {
+  font-size: clamp(1.02rem, 3.3vw, 1.14rem);
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.62;
+  white-space: pre-wrap;
+  margin-bottom: 24px;
+}

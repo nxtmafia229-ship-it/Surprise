@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>A Little Surprise For You ✨</title>
+
+  <!-- Premium Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Poppins:wght@500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Pastel Background Layers -->
+  <div class="aurora-bg" aria-hidden="true"></div>
+  <div id="light-rays" class="light-rays" aria-hidden="true"></div>
+  <div id="floating-decor" class="floating-decor" aria-hidden="true"></div>
+
+  <!-- 3D WebGL Canvas & 2D Sparkle/Heart VFX Canvas -->
+  <canvas id="three-canvas"></canvas>
+  <canvas id="vfx-canvas"></canvas>
+
+  <!-- Audio & Volume Control Bar -->
+  <header class="audio-bar" aria-label="Audio Controls">
+    <button id="btn-sfx-toggle" class="icon-btn" type="button" title="Toggle Sound Effects">🔊 SFX</button>
+    <button id="btn-music-toggle" class="icon-btn" type="button" title="Toggle Background Music">🎵 Music</button>
+    <div class="volume-wrap">
+      <input id="volume-slider" class="volume-slider" type="range" min="0" max="100" value="65" aria-label="Volume" />
+    </div>
+  </header>
+
+  <!-- Interactive 4-Screen Experience -->
+  <main class="stage">
+    <!-- SCREEN 1: WELCOME -->
+    <section id="screen-welcome" class="screen active" aria-label="Welcome Screen">
+      <div class="glass-card">
+        <h1 id="welcome-title" class="welcome-title">Heyyy! 👀</h1>
+        <p id="welcome-subtitle" class="welcome-subtitle">Ek chhoti si surprise hai tumhare liye...</p>
+        <button id="btn-start" class="magic-btn" type="button">Open Karo ✨</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: 3D ENVELOPE -->
+    <section id="screen-envelope" class="screen" aria-label="3D Envelope Screen">
+      <div class="envelope-ui">
+        <button id="envelope-prompt" class="envelope-pill" type="button">Isko open karne ke liye tap karo 💌</button>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: PERSONAL LETTER -->
+    <section id="screen-letter" class="screen" aria-label="Personal Letter Screen">
+      <article id="letter-paper" class="letter-paper">
+        <div class="letter-header-decor">
+          <span id="letter-header-label">A Little Note For You 💌</span>
+          <span>🌷✨</span>
+        </div>
+        <div class="letter-body">
+          <span id="letter-text"></span><span class="typing-cursor" aria-hidden="true"></span>
+        </div>
+        <div class="letter-actions">
+          <button id="btn-skip-typing" class="ghost-btn" type="button">Poora Padho ⚡</button>
+          <button id="btn-to-final" class="magic-btn hidden" type="button">Aage Dekho ✨</button>
+        </div>
+      </article>
+    </section>
+
+    <!-- SCREEN 4: MAGICAL FINAL SURPRISE -->
+    <section id="screen-final" class="screen" aria-label="Final Surprise Screen">
+      <div class="glass-card final-card">
+        <p id="final-kicker" class="final-kicker">Ek chhoti si baat...</p>
+        <h2 id="final-quote" class="final-quote">Life mein hamesha khush rehna, kyunki tumhari smile bahut special hai. 💗</h2>
+        <p id="final-closing" class="final-closing">That's it! Bas itna sa surprise tha tumhare liye. 🌸</p>
+        <div class="final-actions">
+          <button id="btn-replay" class="magic-btn" type="button">Once Again? ✨</button>
+          <button id="btn-close-surprise" class="secret-btn" type="button">Close Surprise 💌</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Secret "Close Surprise" Modal -->
+  <div id="secret-modal" class="secret-modal-overlay" aria-hidden="true" role="dialog" aria-label="Secret Message">
+    <div id="secret-modal-card" class="glass-card secret-modal-card">
+      <div id="secret-title" class="secret-title">Hehe! 😂💗</div>
+      <p id="secret-message" class="secret-message"></p>
+      <button id="btn-secret-ok" class="magic-btn" type="button">Okayyy, Smile! 😊✨</button>
+    </div>
+  </div>
+
+
+  <!-- Libraries (Three.js, GSAP, Canvas Confetti) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="audio.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
